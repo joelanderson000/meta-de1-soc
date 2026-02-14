@@ -1,0 +1,57 @@
+From 8460628be76e6006dc0449a3157d8da3d345ac6e Mon Sep 17 00:00:00 2001
+From: Joel Anderson <saskaperture@gmail.com>
+Date: Mon, 9 Feb 2026 12:03:30 -0800
+Subject: [PATCH] Customize u-boot build config for de1-soc
+
+---
+ arch/arm/dts/socfpga_cyclone5_de1_soc.dts | 2 +-
+ arch/arm/mach-socfpga/Kconfig             | 2 +-
+ configs/socfpga_de1_soc_defconfig         | 6 ++++--
+ 3 files changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/arch/arm/dts/socfpga_cyclone5_de1_soc.dts b/arch/arm/dts/socfpga_cyclone5_de1_soc.dts
+index e9de72429f2..138b0f1d02b 100644
+--- a/arch/arm/dts/socfpga_cyclone5_de1_soc.dts
++++ b/arch/arm/dts/socfpga_cyclone5_de1_soc.dts
+@@ -80,5 +80,5 @@
+ };
+ 
+ &watchdog0 {
+-	status = "disabled";
++    status = "okay";
+ };
+diff --git a/arch/arm/mach-socfpga/Kconfig b/arch/arm/mach-socfpga/Kconfig
+index 42640c30b53..9fd61a178aa 100644
+--- a/arch/arm/mach-socfpga/Kconfig
++++ b/arch/arm/mach-socfpga/Kconfig
+@@ -41,7 +41,7 @@ config SOCFPGA_SECURE_VAB_AUTH_ALLOW_NON_FIT_IMAGE
+ 	depends on SOCFPGA_SECURE_VAB_AUTH
+ 
+ config SPL_SIZE_LIMIT
+-	default 0x10000 if TARGET_SOCFPGA_GEN5
++	default 0xF000 if TARGET_SOCFPGA_GEN5
+ 
+ config SPL_SIZE_LIMIT_PROVIDE_STACK
+ 	default 0x200 if TARGET_SOCFPGA_GEN5
+diff --git a/configs/socfpga_de1_soc_defconfig b/configs/socfpga_de1_soc_defconfig
+index 19e4ab98d59..6e095f2cfc2 100644
+--- a/configs/socfpga_de1_soc_defconfig
++++ b/configs/socfpga_de1_soc_defconfig
+@@ -16,7 +16,8 @@ CONFIG_TARGET_SOCFPGA_TERASIC_DE1_SOC=y
+ CONFIG_TIMESTAMP=y
+ CONFIG_FIT=y
+ CONFIG_DISTRO_DEFAULTS=y
+-# CONFIG_USE_BOOTCOMMAND is not set
++CONFIG_USE_BOOTCOMMAND=y
++CONFIG_BOOTCOMMAND="load mmc 0:1 $loadaddr soc_system.rbf; fpga load 0 $loadaddr $filesize; bridge enable; run distro_bootcmd"
+ CONFIG_DEFAULT_FDT_FILE="socfpga_cyclone5_de1_soc.dtb"
+ CONFIG_SYS_CONSOLE_IS_IN_ENV=y
+ CONFIG_SYS_CONSOLE_OVERWRITE_ROUTINE=y
+@@ -59,5 +60,6 @@ CONFIG_MII=y
+ CONFIG_SPI=y
+ CONFIG_USB=y
+ CONFIG_USB_DWC2=y
+-# CONFIG_SPL_WDT is not set
++CONFIG_SPL_WDT=y
++CONFIG_WDT=y
+ CONFIG_SYS_TIMER_COUNTS_DOWN=y
