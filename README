@@ -1,41 +1,23 @@
-This README file contains information on the contents of the meta-de1-soc layer.
+# Custom BSP Layer for DE1-SoC Linux Build
 
-Please see the corresponding sections below for details.
+## Project Setup
+1. Used as a bibake layer dependency in this project: https://github.com/joelanderson000/de1-soc-bsp
 
-Dependencies
-============
+# Resources
+## Tools Used
+- Intel/Altera Quartus lite 25.1
 
-  URI: <first dependency>
-  branch: <branch name>
+## Upstream Dependencies
+- https://git.yoctoproject.org/meta-intel-fpga
 
-  URI: <second dependency>
-  branch: <branch name>
+## Resources that helped me learn about this
+- https://wiki.trenz-electronic.de/display/PD/Create+a+custom+BSP+layer+for+Intel+SoC+or+FPGA
+- https://www.youtube.com/watch?v=2WUkEt4-Q7Q
 
-  .
-  .
-  .
+## Other Useful References
+- https://docs.altera.com/r/docs/683126/21.2/cyclone-v-hard-processor-system-technical-reference-manual/cyclone-v-hard-processor-system-technical-reference-manual-revision-history
+- https://documentation-service.arm.com/static/5e8e3d1dfd977155116aa14a
+- https://docs.yoctoproject.org/
+- https://altera-fpga.github.io/rel-24.3.1/embedded-designs/agilex-5/e-series/modular/gsrd/ug-gsrd-agx5e-modular/
+- https://github.com/altera-fpga/gsrd-socfpga
 
-Patches
-=======
-
-Please submit any patches against the meta-de1-soc layer to the xxxx mailing list (xxxx@zzzz.org)
-and cc: the maintainer:
-
-Maintainer: XXX YYYYYY <xxx.yyyyyy@zzzzz.com>
-
-Table of Contents
-=================
-
-  I. Adding the meta-de1-soc layer to your build
- II. Misc
-
-
-I. Adding the meta-de1-soc layer to your build
-=================================================
-
-Run 'bitbake-layers add-layer meta-de1-soc'
-
-II. Misc
-========
-
---- replace with specific information about the meta-de1-soc layer ---
