@@ -5,7 +5,6 @@ DEPENDS:append = "glibc"
 RDEPENDS:${PN}:append = " glibc"
 
 IMAGE_INSTALL:append = " packagegroup-common-essential"
-IMAGE_INSTALL:append = " packagegroup-network-essential"
 IMAGE_INSTALL:append = " packagegroup-core-ssh-openssh"
 
 IMAGE_INSTALL:append = " hardware-design"

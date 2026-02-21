@@ -16,18 +16,8 @@ RDEPENDS:packagegroup-dev-tools-essential = "\
 	gdb \
 	gdbserver \
 	git \
-	iperf3 \
 	linuxptp \
-	iproute2-tc \
-	iproute2-ip \
-	open62541 \
-	netcat-openbsd \
-	openssh-sftp-server \
 	pciutils \
-	tcpdump \
-	perf \
-	wireshark \
-	python3-scapy \
 	bc \
-	tcpreplay \
+	python3 \
 	"

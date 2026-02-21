@@ -12,10 +12,13 @@ RDEPENDS:packagegroup-common-essential = "\
 	perl \
 	gcc \
 	glibc-dev \
+	lua \
 	i2c-tools \
 	mtd-utils \
 	mtd-utils-ubifs \
 	dosfstools \
 	init-ifupdown \
+	connman \
+	net-tools \
 	"
 
